@@ -23,6 +23,58 @@ The EC2 instance has no public IP address. Its SSM Agent communicates with Syste
 
 ## 3. Architecture and traffic flow
 
+
+                         INTERNET
+                            |
+                            |
+                   WINDOWS COMPUTER
+                AWS CLI + Session Manager
+                       Plugin
+                            |
+                            |
+                  AWS SYSTEMS MANAGER
+                      StartSession
+                            |
+                            |
+       +-------------------------------------------+
+       |                                           |
+       |                 VPC_test                  |
+       |            CIDR: 192.168.0.0/20           |
+       |                                           |
+       |       +-----------------------------+     |
+       |       |                             |     |
+       |       |       subnet_private        |     |
+       |       |                             |     |
+       |       |   AZ: ap-south-1a           |     |
+       |       |   CIDR: 192.168.0.0/28      |     |
+       |       |                             |     |
+       |       |     +----------------+      |     |
+       |       |     |  Private EC2   |      |     |
+       |       |     |  Amazon Linux  |      |     |
+       |       |     |  SSM Agent     |      |     |
+       |       |     |  No Public IP  |      |     |
+       |       |     +----------------+      |     |
+       |       |              |              |     |
+       |       |          HTTPS 443          |     |
+       |       |              |              |     |
+       |       |     +----------------+      |     |
+       |       |     | SSM Endpoint   |      |     |
+       |       |     +----------------+      |     |
+       |       |              |              |     |
+       |       |     +----------------+      |     |
+       |       |     | SSMMessages    |      |     |
+       |       |     | Endpoint       |      |     |
+       |       |     +----------------+      |     |
+       |       |              |              |     |
+       |       |     +----------------+      |     |
+       |       |     | EC2Messages    |      |     |
+       |       |     | Endpoint       |      |     |
+       |       |     +----------------+      |     |
+       |       |                             |     |
+       |       +-----------------------------+     |
+       |                                           |
+       +-------------------------------------------+
+
 ```text
 Windows computer
   |  AWS CLI + Session Manager Plugin

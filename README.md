@@ -204,6 +204,9 @@ Create the following endpoints:
 | `SSM-Messages-Endpoint` | `com.amazonaws.ap-south-1.ssmmessages` | Session Manager messaging/data channel |
 | `EC2-Messages-Endpoint` | `com.amazonaws.ap-south-1.ec2messages` | SSM Agent messaging in Regions where supported |
 
+<img width="1835" height="860" alt="image" src="https://github.com/user-attachments/assets/0efbe6ea-927c-444a-b2dc-d91d3168ea90" />
+
+
 `ec2messages` is not available in every AWS Region. Check current regional support and the Systems Manager documentation. In Regions where it is unavailable, the `ssmmessages` endpoint is the relevant Session Manager messaging endpoint.
 
 ### Endpoint list

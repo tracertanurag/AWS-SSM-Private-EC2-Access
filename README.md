@@ -243,6 +243,9 @@ Launch an Amazon Linux 2023 EC2 instance with these settings:
 5. Attach the EC2 security group configured for outbound HTTPS to the endpoint security group.
 6. Launch the instance.
 
+<img width="1616" height="466" alt="image" src="https://github.com/user-attachments/assets/3ec56974-cad8-4311-9442-3400ca099243" />
+
+
 The instance needs a running SSM Agent. Amazon Linux 2023 includes the SSM Agent in the standard AMI; verify its status if the node does not register.
 
 ## 10. Verify the managed node in Systems Manager

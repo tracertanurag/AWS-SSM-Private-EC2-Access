@@ -389,7 +389,7 @@ aws sts get-caller-identity
 
 This returns the AWS account and the identity currently used by the CLI. The lab authenticated as an IAM user named `batman`.
 
-![AWS CLI identity verification](images/13-cli-identity-and-empty-node-list.webp)
+![AWS CLI identity verification](images/13-cli-identity-and-empty-node-list-redacted.png)
 
 The empty SSM list in this screenshot occurred after the earlier EC2 instance had been deleted. It was expected at that point; a newly launched instance later appeared Online.
 

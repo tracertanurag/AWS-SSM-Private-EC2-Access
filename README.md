@@ -319,7 +319,7 @@ Launch an Amazon Linux 2023 EC2 instance with these settings:
 5. Attach the EC2 security group configured for outbound HTTPS to the endpoint security group.
 6. Launch the instance.
 
-<img width="1616" height="466" alt="image" src="https://github.com/user-attachments/assets/3ec56974-cad8-4311-9442-3400ca099243" />
+Launced instance details(images/instance-summary-redacted)
 
 
 The instance needs a running SSM Agent. Amazon Linux 2023 includes the SSM Agent in the standard AMI; verify its status if the node does not register.
@@ -376,6 +376,7 @@ The screenshot shows the AWS CLI configuration prompts and the CLI use-case sele
 
 ![AWS CLI configuration prompts](images/11-aws-cli-config-prompts.webp)
 
+![IAM access key use case](images/12-iam-access-key-use-case.webp)
 
 **Credential safety:** Never paste access keys or secret keys into this README, screenshots, source control, or chat. Do not commit the local `.aws/credentials` file. For production, prefer temporary credentials through IAM Identity Center or another federation method instead of long-lived IAM user keys.
 
@@ -389,7 +390,7 @@ aws sts get-caller-identity
 
 This returns the AWS account and the identity currently used by the CLI. The lab authenticated as an IAM user named `batman`.
 
-![AWS CLI identity verification](images/13-cli-identity-and-empty-node-list-redacted.png)
+![AWS CLI identity verification]("images/13-cli-identity-and-empty-node-list-redacted.png")
 
 The empty SSM list in this screenshot occurred after the earlier EC2 instance had been deleted. It was expected at that point; a newly launched instance later appeared Online.
 

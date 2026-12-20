@@ -134,6 +134,35 @@ The screenshot below confirms that `EC2-SSM-Role` was attached to the instance. 
 
 ![EC2 IAM role attached](images/09-ec2-iam-role-attached.webp)
 
+### Verify the role permissions
+
+Open **IAM → Roles → `EC2-SSM-Role` → Permissions** and confirm that the AWS-managed policy `AmazonSSMManagedInstanceCore` is attached.
+
+![EC2-SSM-Role permissions tab showing AmazonSSMManagedInstanceCore](images/22-ec2-ssm-role-permissions.png)
+
+### Verify the trust relationship
+
+Open the **Trust relationships** tab of `EC2-SSM-Role`. The trust policy must allow the EC2 service to assume the role. Creating the role with **AWS service → EC2** generates this automatically.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+```
+
+![EC2-SSM-Role trust relationship allowing ec2.amazonaws.com](images/23-ec2-ssm-role-trust-relationship.png)
+
+Without this trust policy, EC2 cannot assume the role, and the instance will not register with Systems Manager even if the permissions policy is correct.
+
 ### EC2 role versus operator permissions
 
 These are separate permissions:
@@ -142,6 +171,53 @@ These are separate permissions:
 - **Operator IAM user/role:** needs permission to call `ssm:StartSession` and the related actions required by the chosen workflow.
 
 Do not use `AmazonSSMManagedInstanceCore` as a substitute for the operator's `ssm:StartSession` permission. For production, grant the operator access only to approved instances and session documents, rather than using unrestricted `Resource: "*"` permissions.
+
+### Example operator IAM policy
+
+The IAM user or role used on the Windows computer (the one running `aws ssm start-session`) needs its own permissions. In **IAM → Policies → Create policy**, choose the **JSON** tab in the policy editor and paste:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ssm:StartSession",
+                "ssm:TerminateSession",
+                "ssm:ResumeSession",
+                "ssm:DescribeSessions",
+                "ssm:DescribeInstanceInformation",
+                "ssm:GetConnectionStatus"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeInstances"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+Attach this policy to the operator IAM user (or role). It is **not** attached to `EC2-SSM-Role`.
+
+![Operator IAM policy JSON in the policy editor](images/24-operator-ssm-policy-json.png)
+
+| Action | Purpose |
+|---|---|
+| `ssm:StartSession` | Start a Session Manager session. |
+| `ssm:TerminateSession` | End a session. |
+| `ssm:ResumeSession` | Reconnect to a session that was disconnected. |
+| `ssm:DescribeSessions` | List active and past sessions. |
+| `ssm:DescribeInstanceInformation` | List managed nodes and their ping status. |
+| `ssm:GetConnectionStatus` | Check whether a managed node is connected to Systems Manager. |
+| `ec2:DescribeInstances` | Look up instance details such as instance IDs. |
+
+**Lab policy scope:** `"Resource": "*"` was used for simplicity in this lab. For production, restrict `ssm:StartSession` to specific instance ARNs or tags and to approved session documents.
 
 ## 6. Enable VPC DNS settings
 
@@ -473,6 +549,7 @@ To reconnect, run `aws ssm start-session` again with the current instance ID.
 |---|---|
 | Instance does not appear in Fleet Manager | Confirm instance role, `AmazonSSMManagedInstanceCore`, SSM Agent, DNS, route and endpoint connectivity. |
 | Ping status is Offline | Check the SSM Agent service, IAM role, endpoint status, private DNS and security group rules. |
+| Instance role does not work / node never registers | Check the role's **Trust relationships** tab: `ec2.amazonaws.com` must be allowed to call `sts:AssumeRole`. |
 | `AccessDeniedException` on `start-session` | Check the operator's IAM permissions for `ssm:StartSession` and required session actions/resources. |
 | `SessionManagerPlugin is not found` | Install the plugin and verify the executable directory is in PATH. |
 | `session-manager-plugin` is not recognized | Open a new CMD window, check PATH, or run the executable by its full path. |

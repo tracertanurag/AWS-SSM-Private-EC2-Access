@@ -137,7 +137,8 @@ The screenshot below confirms that `EC2-SSM-Role` was attached to the instance. 
 
 Open **IAM → Roles → `EC2-SSM-Role` → Permissions** and confirm that the AWS-managed policy `AmazonSSMManagedInstanceCore` is attached.
 
-![EC2-SSM-Role permissions tab showing AmazonSSMManagedInstanceCore](images/22-ec2-ssm-role-permissions.png)
+
+![EC2-SSM-Role trust relationship allowing ec2.amazonaws.com](images/23-ec2-ssm-role-trust-relationship.png)
 
 ### Verify the trust relationship
 
@@ -158,7 +159,8 @@ Open the **Trust relationships** tab of `EC2-SSM-Role`. The trust policy must al
 }
 ```
 
-![EC2-SSM-Role trust relationship allowing ec2.amazonaws.com](images/23-ec2-ssm-role-trust-relationship.png)
+![EC2-SSM-Role permissions tab showing AmazonSSMManagedInstanceCore](images/22-ec2-ssm-role-permissions.png)
+
 
 Without this trust policy, EC2 cannot assume the role, and the instance will not register with Systems Manager even if the permissions policy is correct.
 

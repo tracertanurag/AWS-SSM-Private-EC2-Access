@@ -129,7 +129,6 @@ The EC2 instance needs an IAM role so the SSM Agent can register with and commun
 6. Attach `EC2-SSM-Role`.
 
 The screenshot below confirms that `EC2-SSM-Role` was attached to the instance. The role must also contain `AmazonSSMManagedInstanceCore`; attaching the role name alone is not sufficient if the policy is missing.
-![IAM role] <img width="1880" height="715" alt="Screenshot 2026-12-13 182907" src="https://github.com/user-attachments/assets/535b4e28-065a-4079-a75e-b208c561659d" />
 
 
 ![EC2 IAM role attached](images/09-ec2-iam-role-attached.webp)

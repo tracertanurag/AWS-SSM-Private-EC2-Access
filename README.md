@@ -376,7 +376,6 @@ The screenshot shows the AWS CLI configuration prompts and the CLI use-case sele
 
 ![AWS CLI configuration prompts](images/11-aws-cli-config-prompts.webp)
 
-![IAM access key use case](images/12-iam-access-key-use-case.webp)
 
 **Credential safety:** Never paste access keys or secret keys into this README, screenshots, source control, or chat. Do not commit the local `.aws/credentials` file. For production, prefer temporary credentials through IAM Identity Center or another federation method instead of long-lived IAM user keys.
 

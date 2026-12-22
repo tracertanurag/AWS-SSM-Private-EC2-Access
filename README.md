@@ -12,8 +12,8 @@ The EC2 instance has no public IP address. Its SSM Agent communicates with Syste
 **Result:** A terminal session was successfully opened to the private EC2 instance from Windows CMD. The final screenshot shows the session prompt, the EC2 private IP address, the Linux user, and the hostname.
 
 ## 2. What this project demonstrates
-
-- Creating and checking VPC interface endpoints for Systems Manager.
+..
+- Creating and checking VPC interface endpoints for Systems Manager.....
 - Enabling VPC DNS resolution and DNS hostnames.
 - Attaching an IAM role to an EC2 instance.
 - Understanding the difference between the EC2 instance role and the human operator's IAM permissions.
